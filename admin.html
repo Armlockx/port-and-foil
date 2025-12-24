@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/toaster.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-card">
+                <h1 class="login-title">Painel Admin</h1>
+                <p class="login-subtitle">Faça login para gerenciar seus projetos</p>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" required autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Senha</label>
+                        <input type="password" id="loginPassword" name="password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="container">
+                <div class="admin-header-content">
+                    <h1>Painel Administrativo</h1>
+                    <div class="admin-actions">
+                        <span id="userEmail" class="user-email"></span>
+                        <button id="logoutBtn" class="btn btn-secondary">Sair</button>
+                        <a href="index.html" class="btn btn-secondary">Ver Site</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Content -->
+        <main class="admin-main">
+            <div class="container">
+                <!-- Add Project Section -->
+                <section class="admin-section">
+                    <h2 class="admin-section-title">Adicionar Novo Projeto</h2>
+                    <div class="form-preview-container">
+                        <form id="addProjectForm" class="admin-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="projectTitle">Título *</label>
+                                <input type="text" id="projectTitle" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="projectUrl">URL do Projeto *</label>
+                                <input type="url" id="projectUrl" name="url" required placeholder="https://exemplo.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectDescription">Descrição</label>
+                            <textarea id="projectDescription" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="projectThumbnail">URL da Thumbnail</label>
+                                <input type="url" id="projectThumbnail" name="thumbnail" placeholder="https://exemplo.com/imagem.jpg">
+                            </div>
+                            <div class="form-group">
+                                <label for="projectOrder">Ordem de Exibição</label>
+                                <input type="number" id="projectOrder" name="order_index" value="0" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group" id="imageControlsGroup" style="display: none;">
+                            <label>Controles de Imagem</label>
+                            <p class="control-hint">💡 Dica: Clique e arraste a imagem no preview para reposicioná-la</p>
+                            <div class="image-controls">
+                                <div class="control-item">
+                                    <label for="imagePositionX">Posição X (%)</label>
+                                    <input type="range" id="imagePositionX" min="0" max="100" value="50" step="1">
+                                    <span class="control-value" id="positionXValue">50%</span>
+                                </div>
+                                <div class="control-item">
+                                    <label for="imagePositionY">Posição Y (%)</label>
+                                    <input type="range" id="imagePositionY" min="0" max="100" value="50" step="1">
+                                    <span class="control-value" id="positionYValue">50%</span>
+                                </div>
+                                <div class="control-item">
+                                    <label for="imageZoom">Zoom</label>
+                                    <input type="range" id="imageZoom" min="100" max="300" value="100" step="10">
+                                    <span class="control-value" id="zoomValue">100%</span>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" id="resetImageBtn">Resetar Imagem</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tecnologias Utilizadas</label>
+                            <div class="technologies-grid" id="technologiesGrid">
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="JavaScript">
+                                    <span>JavaScript</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="HTML5">
+                                    <span>HTML5</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="CSS3">
+                                    <span>CSS3</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="React">
+                                    <span>React</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="Node.js">
+                                    <span>Node.js</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="Supabase">
+                                    <span>Supabase</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="PostgreSQL">
+                                    <span>PostgreSQL</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="TypeScript">
+                                    <span>TypeScript</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="Python">
+                                    <span>Python</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="Git">
+                                    <span>Git</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="GitHub">
+                                    <span>GitHub</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="Vercel">
+                                    <span>Vercel</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="Netlify">
+                                    <span>Netlify</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="Tailwind CSS">
+                                    <span>Tailwind CSS</span>
+                                </label>
+                                <label class="tech-checkbox">
+                                    <input type="checkbox" name="technology" value="Bootstrap">
+                                    <span>Bootstrap</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Adicionar Projeto</button>
+                    </form>
+                    
+                    <!-- Preview Section -->
+                    <div class="preview-section">
+                        <h3 class="preview-title">Preview do Card</h3>
+                        <div id="projectPreview" class="project-preview-container">
+                            <div class="project-card-preview">
+                                <div class="project-image-preview" id="previewImage">
+                                    <div class="image-placeholder">Sem imagem</div>
+                                </div>
+                                <div class="project-content-preview">
+                                    <h3 class="project-title-preview" id="previewTitle">Título do Projeto</h3>
+                                    <p class="project-description-preview" id="previewDescription">Descrição do projeto aparecerá aqui...</p>
+                                    <div class="project-technologies-preview" id="previewTechnologies"></div>
+                                    <a href="#" class="project-link-preview" id="previewLink" onclick="return false;">
+                                        Ver Projeto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </section>
+
+                <!-- Projects List Section -->
+                <section class="admin-section">
+                    <h2 class="admin-section-title">Projetos Cadastrados</h2>
+                    <div id="projectsList" class="projects-list">
+                        <!-- Projects will be loaded here -->
+                        <div class="loading">Carregando projetos...</div>
+                    </div>
+                </section>
+
+                <!-- Contacts Messages Section -->
+                <section class="admin-section">
+                    <h2 class="admin-section-title">Mensagens de Contato</h2>
+                    <div class="contacts-filters">
+                        <button class="btn btn-secondary btn-sm filter-btn active" data-status="all">Todas</button>
+                        <button class="btn btn-secondary btn-sm filter-btn" data-status="new">Novas</button>
+                        <button class="btn btn-secondary btn-sm filter-btn" data-status="read">Lidas</button>
+                        <button class="btn btn-secondary btn-sm filter-btn" data-status="replied">Respondidas</button>
+                        <button class="btn btn-secondary btn-sm filter-btn" data-status="archived">Arquivadas</button>
+                    </div>
+                    <div id="contactsList" class="contacts-list">
+                        <!-- Contacts will be loaded here -->
+                        <div class="loading">Carregando mensagens...</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/toaster.js"></script>
+    <script src="js/preview.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
+
